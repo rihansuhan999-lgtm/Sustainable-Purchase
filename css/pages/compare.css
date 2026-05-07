@@ -1,0 +1,40 @@
+.compare-table {
+    overflow-x: auto;
+    margin: var(--spacing-xl) 0;
+}
+
+.compare-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.compare-table th,
+.compare-table td {
+    padding: var(--spacing-md);
+    text-align: left;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.compare-table th {
+    background: var(--gray-100);
+    font-weight: 600;
+    width: 150px;
+}
+
+.compare-table tr:last-child td {
+    border-bottom: none;
+}
+
+.remove-product {
+    color: #f44336;
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+}
+
+.remove-product:hover {
+    text-decoration: underline;
+}

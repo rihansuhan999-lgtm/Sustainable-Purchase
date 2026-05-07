@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards - SustainableSite</title>
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <style>
+        .rewards-header {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 1rem;
+            margin: 2rem 0;
+        }
+        .points-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+        .points-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #4caf50;
+        }
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .reward-item {
+            background: white;
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div id="navbar-container"></div>
+
+    <main class="container">
+        <div class="rewards-header">
+            <h1>Your Eco-Rewards</h1>
+            <p>Earn points for sustainable choices</p>
+        </div>
+
+        <div class="points-card">
+            <h3>Your Balance</h3>
+            <div class="points-amount" id="points-balance">0</div>
+            <p>points earned</p>
+        </div>
+
+        <h2>Available Rewards</h2>
+        <div class="rewards-grid">
+            <div class="reward-item">
+                <h3>🌱 $10 Gift Card</h3>
+                <p>500 points</p>
+                <button class="btn-redeem" data-points="500">Redeem</button>
+            </div>
+            <div class="reward-item">
+                <h3>♻️ Reusable Water Bottle</h3>
+                <p>300 points</p>
+                <button class="btn-redeem" data-points="300">Redeem</button>
+            </div>
+            <div class="reward-item">
+                <h3>🌳 Tree Planted</h3>
+                <p>200 points</p>
+                <button class="btn-redeem" data-points="200">Redeem</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-container"></div>
+
+    <script src="js/utils/constants.js"></script>
+    <script src="js/storage/localStorage.js"></script>
+    <script src="js/storage/userStorage.js"></script>
+    <script src="js/auth/session.js"></script>
+    <script src="js/ui/navbar.js"></script>
+    <script src="js/modules/rewards.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

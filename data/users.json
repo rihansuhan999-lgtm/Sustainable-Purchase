@@ -1,0 +1,471 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Sarah Johnson",
+      "email": "sarah@example.com",
+      "password": "sarah123",
+      "points": 2840,
+      "carbonSaved": 142.5,
+      "treesEquivalent": 7,
+      "productsCompared": 45,
+      "memberSince": "2024-01-15T10:30:00.000Z",
+      "level": "Green Champion",
+      "avatar": "https://ui-avatars.com/api/?name=Sarah+Johnson&background=2e7d32&color=fff",
+      "preferences": {
+        "notifications": true,
+        "newsletter": true,
+        "darkMode": false,
+        "language": "en"
+      },
+      "activities": [
+        {
+          "id": "act_001",
+          "action": "Compared 5 eco-friendly products",
+          "points": 50,
+          "timestamp": "2024-05-15T14:23:00.000Z",
+          "category": "comparison"
+        },
+        {
+          "id": "act_002",
+          "action": "Purchased Bamboo Toothbrush",
+          "points": 100,
+          "timestamp": "2024-05-14T09:15:00.000Z",
+          "category": "purchase"
+        },
+        {
+          "id": "act_003",
+          "action": "Completed Eco-Challenge: Reduce Plastic",
+          "points": 200,
+          "timestamp": "2024-05-12T16:45:00.000Z",
+          "category": "challenge"
+        },
+        {
+          "id": "act_004",
+          "action": "Shared product on social media",
+          "points": 25,
+          "timestamp": "2024-05-10T11:30:00.000Z",
+          "category": "social"
+        },
+        {
+          "id": "act_005",
+          "action": "Redeemed reward: $20 Gift Card",
+          "points": -500,
+          "timestamp": "2024-05-08T13:20:00.000Z",
+          "category": "redemption"
+        },
+        {
+          "id": "act_006",
+          "action": "Wrote review for Solar Power Bank",
+          "points": 75,
+          "timestamp": "2024-05-05T10:00:00.000Z",
+          "category": "review"
+        },
+        {
+          "id": "act_007",
+          "action": "Compared 3 products in Electronics",
+          "points": 30,
+          "timestamp": "2024-05-03T15:40:00.000Z",
+          "category": "comparison"
+        }
+      ],
+      "badges": [
+        {
+          "id": "badge_001",
+          "name": "Eco Warrior",
+          "icon": "⚔️",
+          "earnedAt": "2024-03-20T00:00:00.000Z"
+        },
+        {
+          "id": "badge_002",
+          "name": "Product Expert",
+          "icon": "🎯",
+          "earnedAt": "2024-04-15T00:00:00.000Z"
+        },
+        {
+          "id": "badge_003",
+          "name": "Review Master",
+          "icon": "📝",
+          "earnedAt": "2024-05-05T00:00:00.000Z"
+        }
+      ],
+      "savedProducts": [1, 3, 5, 8],
+      "comparedProducts": [1, 2, 3, 4, 5, 6, 7, 8],
+      "purchasedProducts": [1, 3, 5],
+      "reviews": [
+        {
+          "productId": 1,
+          "rating": 5,
+          "comment": "Love this toothbrush! Great quality and eco-friendly.",
+          "date": "2024-05-14T09:20:00.000Z"
+        },
+        {
+          "productId": 3,
+          "rating": 4,
+          "comment": "Comfortable shirt, fits well. Love that it's organic cotton.",
+          "date": "2024-04-20T14:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Michael Chen",
+      "email": "michael@example.com",
+      "password": "michael123",
+      "points": 1560,
+      "carbonSaved": 78.0,
+      "treesEquivalent": 3,
+      "productsCompared": 28,
+      "memberSince": "2024-02-20T08:15:00.000Z",
+      "level": "Eco Warrior",
+      "avatar": "https://ui-avatars.com/api/?name=Michael+Chen&background=ff9800&color=fff",
+      "preferences": {
+        "notifications": true,
+        "newsletter": false,
+        "darkMode": true,
+        "language": "en"
+      },
+      "activities": [
+        {
+          "id": "act_008",
+          "action": "Compared 8 products for best eco score",
+          "points": 80,
+          "timestamp": "2024-05-16T11:00:00.000Z",
+          "category": "comparison"
+        },
+        {
+          "id": "act_009",
+          "action": "Purchased LED Smart Bulbs",
+          "points": 100,
+          "timestamp": "2024-05-15T08:30:00.000Z",
+          "category": "purchase"
+        },
+        {
+          "id": "act_010",
+          "action": "Completed Energy Saving Challenge",
+          "points": 150,
+          "timestamp": "2024-05-13T19:15:00.000Z",
+          "category": "challenge"
+        },
+        {
+          "id": "act_011",
+          "action": "Welcome bonus",
+          "points": 100,
+          "timestamp": "2024-02-20T08:20:00.000Z",
+          "category": "bonus"
+        }
+      ],
+      "badges": [
+        {
+          "id": "badge_001",
+          "name": "Eco Warrior",
+          "icon": "⚔️",
+          "earnedAt": "2024-04-10T00:00:00.000Z"
+        }
+      ],
+      "savedProducts": [2, 5, 7],
+      "comparedProducts": [1, 2, 3, 4, 5, 6, 7, 8],
+      "purchasedProducts": [2, 5],
+      "reviews": [
+        {
+          "productId": 2,
+          "rating": 5,
+          "comment": "Great solar charger! Works perfectly for camping trips.",
+          "date": "2024-05-15T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Emma Rodriguez",
+      "email": "emma@example.com",
+      "password": "emma123",
+      "points": 3420,
+      "carbonSaved": 171.0,
+      "treesEquivalent": 8,
+      "productsCompared": 62,
+      "memberSince": "2024-01-05T11:45:00.000Z",
+      "level": "Planet Saver",
+      "avatar": "https://ui-avatars.com/api/?name=Emma+Rodriguez&background=4caf50&color=fff",
+      "preferences": {
+        "notifications": true,
+        "newsletter": true,
+        "darkMode": false,
+        "language": "es"
+      },
+      "activities": [
+        {
+          "id": "act_012",
+          "action": "Reached Planet Saver Level!",
+          "points": 500,
+          "timestamp": "2024-05-17T00:00:00.000Z",
+          "category": "milestone"
+        },
+        {
+          "id": "act_013",
+          "action": "Referred a friend",
+          "points": 200,
+          "timestamp": "2024-05-16T14:30:00.000Z",
+          "category": "referral"
+        },
+        {
+          "id": "act_014",
+          "action": "Purchased complete eco-home set",
+          "points": 300,
+          "timestamp": "2024-05-15T10:15:00.000Z",
+          "category": "purchase"
+        },
+        {
+          "id": "act_015",
+          "action": "Wrote 5 product reviews",
+          "points": 100,
+          "timestamp": "2024-05-14T16:00:00.000Z",
+          "category": "review"
+        }
+      ],
+      "badges": [
+        {
+          "id": "badge_001",
+          "name": "Eco Warrior",
+          "icon": "⚔️",
+          "earnedAt": "2024-02-15T00:00:00.000Z"
+        },
+        {
+          "id": "badge_002",
+          "name": "Green Champion",
+          "icon": "🏆",
+          "earnedAt": "2024-03-20T00:00:00.000Z"
+        },
+        {
+          "id": "badge_003",
+          "name": "Planet Saver",
+          "icon": "🌍",
+          "earnedAt": "2024-05-17T00:00:00.000Z"
+        },
+        {
+          "id": "badge_004",
+          "name": "Eco Influencer",
+          "icon": "📢",
+          "earnedAt": "2024-05-10T00:00:00.000Z"
+        }
+      ],
+      "savedProducts": [1, 2, 3, 4, 5, 6, 7, 8],
+      "comparedProducts": [1, 2, 3, 4, 5, 6, 7, 8],
+      "purchasedProducts": [1, 2, 4, 6, 7, 8],
+      "reviews": [
+        {
+          "productId": 1,
+          "rating": 5,
+          "comment": "Best toothbrush ever! My whole family uses these now.",
+          "date": "2024-05-10T12:00:00.000Z"
+        },
+        {
+          "productId": 4,
+          "rating": 5,
+          "comment": "These produce bags are amazing. No more plastic waste!",
+          "date": "2024-05-08T09:30:00.000Z"
+        },
+        {
+          "productId": 6,
+          "rating": 4,
+          "comment": "Beautiful cutting board. Very sustainable and durable.",
+          "date": "2024-05-05T11:15:00.000Z"
+        },
+        {
+          "productId": 7,
+          "rating": 5,
+          "comment": "Love this yoga mat! So comfortable and eco-friendly.",
+          "date": "2024-04-28T14:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "James Wilson",
+      "email": "james@example.com",
+      "password": "james123",
+      "points": 890,
+      "carbonSaved": 44.5,
+      "treesEquivalent": 2,
+      "productsCompared": 15,
+      "memberSince": "2024-04-10T09:20:00.000Z",
+      "level": "Beginner",
+      "avatar": "https://ui-avatars.com/api/?name=James+Wilson&background=9e9e9e&color=fff",
+      "preferences": {
+        "notifications": false,
+        "newsletter": true,
+        "darkMode": false,
+        "language": "en"
+      },
+      "activities": [
+        {
+          "id": "act_016",
+          "action": "Compared 2 products for first time",
+          "points": 20,
+          "timestamp": "2024-05-15T13:45:00.000Z",
+          "category": "comparison"
+        },
+        {
+          "id": "act_017",
+          "action": "Welcome bonus",
+          "points": 100,
+          "timestamp": "2024-04-10T09:25:00.000Z",
+          "category": "bonus"
+        },
+        {
+          "id": "act_018",
+          "action": "Shared on Facebook",
+          "points": 25,
+          "timestamp": "2024-05-14T18:30:00.000Z",
+          "category": "social"
+        }
+      ],
+      "badges": [],
+      "savedProducts": [2, 5],
+      "comparedProducts": [1, 2, 3],
+      "purchasedProducts": [2],
+      "reviews": []
+    },
+    {
+      "id": 5,
+      "name": "Lisa Thompson",
+      "email": "lisa@example.com",
+      "password": "lisa123",
+      "points": 5230,
+      "carbonSaved": 261.5,
+      "treesEquivalent": 13,
+      "productsCompared": 89,
+      "memberSince": "2023-11-01T14:00:00.000Z",
+      "level": "Eco Legend",
+      "avatar": "https://ui-avatars.com/api/?name=Lisa+Thompson&background=9c27b0&color=fff",
+      "preferences": {
+        "notifications": true,
+        "newsletter": true,
+        "darkMode": true,
+        "language": "en"
+      },
+      "activities": [
+        {
+          "id": "act_019",
+          "action": "Reached Eco Legend Level!",
+          "points": 1000,
+          "timestamp": "2024-05-10T00:00:00.000Z",
+          "category": "milestone"
+        },
+        {
+          "id": "act_020",
+          "action": "Referred 5 friends",
+          "points": 500,
+          "timestamp": "2024-05-09T10:00:00.000Z",
+          "category": "referral"
+        },
+        {
+          "id": "act_021",
+          "action": "Completed 10 challenges",
+          "points": 300,
+          "timestamp": "2024-05-07T16:30:00.000Z",
+          "category": "challenge"
+        },
+        {
+          "id": "act_022",
+          "action": "100th product comparison",
+          "points": 200,
+          "timestamp": "2024-05-05T12:15:00.000Z",
+          "category": "milestone"
+        }
+      ],
+      "badges": [
+        {
+          "id": "badge_001",
+          "name": "Eco Warrior",
+          "icon": "⚔️",
+          "earnedAt": "2023-12-15T00:00:00.000Z"
+        },
+        {
+          "id": "badge_002",
+          "name": "Green Champion",
+          "icon": "🏆",
+          "earnedAt": "2024-02-01T00:00:00.000Z"
+        },
+        {
+          "id": "badge_003",
+          "name": "Planet Saver",
+          "icon": "🌍",
+          "earnedAt": "2024-03-20T00:00:00.000Z"
+        },
+        {
+          "id": "badge_004",
+          "name": "Eco Legend",
+          "icon": "👑",
+          "earnedAt": "2024-05-10T00:00:00.000Z"
+        },
+        {
+          "id": "badge_005",
+          "name": "Top Reviewer",
+          "icon": "⭐",
+          "earnedAt": "2024-04-25T00:00:00.000Z"
+        }
+      ],
+      "savedProducts": [1, 2, 3, 4, 5, 6, 7, 8],
+      "comparedProducts": [1, 2, 3, 4, 5, 6, 7, 8],
+      "purchasedProducts": [1, 2, 3, 4, 5, 6, 7, 8],
+      "reviews": [
+        {
+          "productId": 1,
+          "rating": 5,
+          "comment": "Essential product for anyone wanting to reduce plastic waste.",
+          "date": "2024-05-01T08:00:00.000Z"
+        },
+        {
+          "productId": 2,
+          "rating": 5,
+          "comment": "Best solar charger on the market. Highly recommended!",
+          "date": "2024-04-28T10:30:00.000Z"
+        },
+        {
+          "productId": 3,
+          "rating": 5,
+          "comment": "Perfect for everyday wear. Soft, sustainable, stylish.",
+          "date": "2024-04-25T14:15:00.000Z"
+        },
+        {
+          "productId": 4,
+          "rating": 5,
+          "comment": "Game changer for grocery shopping. No more plastic bags!",
+          "date": "2024-04-20T11:45:00.000Z"
+        },
+        {
+          "productId": 5,
+          "rating": 4,
+          "comment": "Great energy savings. Easy to install and use.",
+          "date": "2024-04-15T09:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "stats": {
+    "totalUsers": 5,
+    "totalPointsEarned": 13940,
+    "totalCarbonSaved": 697.5,
+    "totalTreesEquivalent": 33,
+    "totalProductsCompared": 239,
+    "totalReviews": 12,
+    "mostActiveUser": 5,
+    "topEcoScore": 95
+  },
+  "settings": {
+    "pointsPerComparison": 10,
+    "pointsPerPurchase": 100,
+    "pointsPerReview": 50,
+    "pointsPerSocialShare": 25,
+    "pointsPerReferral": 200,
+    "pointsPerChallenge": 150,
+    "welcomeBonus": 100,
+    "levelThresholds": {
+      "Eco Warrior": 500,
+      "Green Champion": 1500,
+      "Planet Saver": 3000,
+      "Eco Legend": 5000
+    }
+  }
+}

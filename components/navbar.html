@@ -1,0 +1,92 @@
+<nav class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-brand">
+            <a href="/index.html">🌱 SustainableSite</a>
+        </div>
+        <div class="navbar-toggle" id="navbar-toggle">
+            ☰
+        </div>
+        <div class="navbar-menu" id="navbar-menu">
+            <a href="/index.html">Home</a>
+            <a href="/products.html">Products</a>
+            <a href="/compare.html">Compare</a>
+            <a href="/learn.html">Learn</a>
+            <a href="/rewards.html">Rewards</a>
+            <a href="/about.html">About</a>
+            <a href="/contact.html">Contact</a>
+            <div id="auth-buttons" class="auth-buttons">
+                <!-- Dynamic auth buttons will be inserted here -->
+            </div>
+        </div>
+    </div>
+</nav>
+
+<script>
+    // Function to update navbar based on login status
+    function updateNavbarAuth() {
+        const authButtonsContainer = document.getElementById('auth-buttons');
+        if (!authButtonsContainer) return;
+        
+        const isLoggedIn = localStorage.getItem('currentUser') !== null;
+        const currentUser = isLoggedIn ? JSON.parse(localStorage.getItem('currentUser')) : null;
+        
+        if (isLoggedIn && currentUser) {
+            authButtonsContainer.innerHTML = `
+                <span class="user-welcome">Welcome, ${currentUser.name}!</span>
+                <a href="/dashboard.html">Dashboard</a>
+                <a href="#" onclick="logoutUser(); return false;">Logout</a>
+            `;
+        } else {
+            authButtonsContainer.innerHTML = `
+                <a href="/login.html">Login</a>
+                <a href="/register.html">Register</a>
+            `;
+        }
+    }
+    
+    // Toggle mobile menu
+    const toggleBtn = document.getElementById('navbar-toggle');
+    const menu = document.getElementById('navbar-menu');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            menu.classList.toggle('active');
+        });
+    }
+    
+    // Logout function
+    window.logoutUser = function() {
+        localStorage.removeItem('currentUser');
+        localStorage.removeItem('userSession');
+        window.location.href = '/index.html';
+    };
+    
+    // Update navbar on page load
+    document.addEventListener('DOMContentLoaded', updateNavbarAuth);
+</script>
+
+<style>
+    .auth-buttons {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+    }
+    
+    .user-welcome {
+        color: var(--primary-color);
+        font-weight: 500;
+    }
+    
+    @media (max-width: 768px) {
+        .auth-buttons {
+            flex-direction: column;
+            width: 100%;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--gray-200);
+        }
+        
+        .user-welcome {
+            margin-bottom: 0.5rem;
+        }
+    }
+</style>

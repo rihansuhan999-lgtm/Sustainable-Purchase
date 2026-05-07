@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "name": "Eco Bamboo Toothbrush",
+        "category": "home",
+        "price": 5.99,
+        "ecoScore": 92,
+        "image": "https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=300",
+        "description": "Compostable bamboo toothbrush with plant-based bristles"
+    },
+    {
+        "id": 2,
+        "name": "Solar Power Bank",
+        "category": "electronics",
+        "price": 39.99,
+        "ecoScore": 85,
+        "image": "https://images.unsplash.com/photo-1617788138017-80ad291513f7?w=300",
+        "description": "10000mAh solar charger with dual USB ports"
+    },
+    {
+        "id": 3,
+        "name": "Organic Cotton T-Shirt",
+        "category": "clothing",
+        "price": 29.99,
+        "ecoScore": 88,
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300",
+        "description": "100% organic cotton, fair trade certified"
+    },
+    {
+        "id": 4,
+        "name": "Reusable Produce Bags",
+        "category": "home",
+        "price": 12.99,
+        "ecoScore": 95,
+        "image": "https://images.unsplash.com/photo-1610348725521-843d02d73580?w=300",
+        "description": "Set of 6 mesh bags, machine washable"
+    },
+    {
+        "id": 5,
+        "name": "LED Smart Bulb",
+        "category": "electronics",
+        "price": 15.99,
+        "ecoScore": 78,
+        "image": "https://images.unsplash.com/photo-1550985616-10810253b84d?w=300",
+        "description": "Energy-efficient smart bulb, 15-year lifespan"
+    },
+    {
+        "id": 6,
+        "name": "Bamboo Cutting Board",
+        "category": "home",
+        "price": 24.99,
+        "ecoScore": 90,
+        "image": "https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=300",
+        "description": "Sustainable bamboo, eco-friendly finish"
+    },
+    {
+        "id": 7,
+        "name": "Recycled Yoga Mat",
+        "category": "home",
+        "price": 49.99,
+        "ecoScore": 82,
+        "image": "https://images.unsplash.com/photo-1592432678016-e910b452f9a2?w=300",
+        "description": "Made from recycled wetsuits"
+    },
+    {
+        "id": 8,
+        "name": "Compostable Phone Case",
+        "category": "electronics",
+        "price": 24.99,
+        "ecoScore": 87,
+        "image": "https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=300",
+        "description": "Plant-based materials, fully compostable"
+    }
+]
