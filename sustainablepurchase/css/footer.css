@@ -1,0 +1,14 @@
+/* css/footer.css */
+footer a {
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+footer a:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+}
+
+footer ul li {
+    margin-bottom: 10px;
+}

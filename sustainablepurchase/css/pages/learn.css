@@ -1,0 +1,83 @@
+/* css/pages/learn.css */
+.learn-header {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    padding: 60px 0;
+    text-align: center;
+}
+
+.article-card {
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow);
+}
+
+.article-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.article-content {
+    padding: 20px;
+}
+
+.article-meta {
+    color: var(--gray-color);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.article-title {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.category-tag {
+    padding: 5px 15px;
+    background: var(--light-color);
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--dark-color);
+}
+
+.category-tag.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.resource-card {
+    background: white;
+    border-radius: var(--border-radius);
+    padding: 20px;
+    text-align: center;
+}
+
+.resource-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.infographic {
+    background: var(--light-color);
+    padding: 40px;
+    border-radius: var(--border-radius);
+    margin: 40px 0;
+    text-align: center;
+}

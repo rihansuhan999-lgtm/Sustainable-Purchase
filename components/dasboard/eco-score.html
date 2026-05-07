@@ -1,0 +1,373 @@
+<div class="eco-score-container">
+    <div class="eco-score-header">
+        <h3>Your Eco Score</h3>
+        <div class="eco-score-value" id="eco-score-value">0</div>
+        <div class="eco-score-label">Eco Warrior Level</div>
+    </div>
+    
+    <div class="eco-score-progress">
+        <div class="progress-bar" id="eco-progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-labels">
+            <span>🌱 Beginner</span>
+            <span>⭐ Eco Warrior</span>
+            <span>🏆 Green Champion</span>
+            <span>🌍 Planet Saver</span>
+        </div>
+    </div>
+    
+    <div class="eco-score-details">
+        <div class="detail-item">
+            <span class="detail-label">Points Needed for Next Level:</span>
+            <span class="detail-value" id="points-needed">0</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Carbon Offset:</span>
+            <span class="detail-value" id="carbon-offset">0 kg</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Trees Equivalent:</span>
+            <span class="detail-value" id="trees-equivalent">0</span>
+        </div>
+    </div>
+    
+    <div class="eco-tips" id="eco-tips">
+        <h4>💡 Tips to Improve Your Score</h4>
+        <ul>
+            <li>Compare more products to earn points</li>
+            <li>Choose products with higher eco scores</li>
+            <li>Share your sustainable choices on social media</li>
+            <li>Complete eco-challenges to earn bonus points</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    class EcoScore {
+        constructor(containerId) {
+            this.container = document.getElementById(containerId);
+            this.levels = [
+                { name: 'Beginner', minPoints: 0, icon: '🌱', color: '#9e9e9e' },
+                { name: 'Eco Warrior', minPoints: 500, icon: '⭐', color: '#4caf50' },
+                { name: 'Green Champion', minPoints: 1500, icon: '🏆', color: '#2196f3' },
+                { name: 'Planet Saver', minPoints: 3000, icon: '🌍', color: '#ff9800' },
+                { name: 'Eco Legend', minPoints: 5000, icon: '👑', color: '#9c27b0' }
+            ];
+            this.init();
+        }
+        
+        init() {
+            this.loadScore();
+            this.setupEventListeners();
+        }
+        
+        loadScore() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                const points = currentUser.points || 0;
+                this.updateScore(points);
+            }
+        }
+        
+        updateScore(points) {
+            const currentLevel = this.getCurrentLevel(points);
+            const nextLevel = this.getNextLevel(points);
+            const progress = nextLevel ? 
+                ((points - currentLevel.minPoints) / (nextLevel.minPoints - currentLevel.minPoints)) * 100 : 100;
+            
+            // Update UI
+            const scoreValue = document.getElementById('eco-score-value');
+            if (scoreValue) {
+                scoreValue.innerHTML = `${currentLevel.icon} ${currentLevel.name}`;
+            }
+            
+            const progressFill = document.getElementById('progress-fill');
+            if (progressFill) {
+                progressFill.style.width = `${progress}%`;
+                progressFill.style.backgroundColor = currentLevel.color;
+            }
+            
+            const pointsNeeded = document.getElementById('points-needed');
+            if (pointsNeeded && nextLevel) {
+                pointsNeeded.textContent = `${nextLevel.minPoints - points} points`;
+            } else if (pointsNeeded) {
+                pointsNeeded.textContent = 'Max Level Reached!';
+            }
+            
+            // Update carbon offset (rough calculation: 1 point = 0.5kg CO2 saved)
+            const carbonSaved = (points * 0.5).toFixed(1);
+            const carbonOffsetElem = document.getElementById('carbon-offset');
+            if (carbonOffsetElem) {
+                carbonOffsetElem.textContent = `${carbonSaved} kg`;
+            }
+            
+            // Trees equivalent (1 tree absorbs ~20kg CO2 per year)
+            const treesEquivalent = Math.floor(carbonSaved / 20);
+            const treesElem = document.getElementById('trees-equivalent');
+            if (treesElem) {
+                treesElem.textContent = treesEquivalent;
+            }
+            
+            // Update user data
+            this.updateUserCarbonData(carbonSaved, treesEquivalent);
+        }
+        
+        getCurrentLevel(points) {
+            let currentLevel = this.levels[0];
+            for (let i = this.levels.length - 1; i >= 0; i--) {
+                if (points >= this.levels[i].minPoints) {
+                    currentLevel = this.levels[i];
+                    break;
+                }
+            }
+            return currentLevel;
+        }
+        
+        getNextLevel(points) {
+            for (let i = 0; i < this.levels.length; i++) {
+                if (points < this.levels[i].minPoints) {
+                    return this.levels[i];
+                }
+            }
+            return null;
+        }
+        
+        updateUserCarbonData(carbonSaved, treesEquivalent) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                currentUser.carbonSaved = carbonSaved;
+                currentUser.treesEquivalent = treesEquivalent;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update in users array
+                const users = JSON.parse(localStorage.getItem('sustainable_users') || '[]');
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('sustainable_users', JSON.stringify(users));
+                }
+            }
+        }
+        
+        setupEventListeners() {
+            // Listen for storage changes (if multiple tabs)
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'currentUser') {
+                    const newUser = JSON.parse(e.newValue);
+                    if (newUser) {
+                        this.updateScore(newUser.points || 0);
+                    }
+                }
+            });
+        }
+        
+        addPoints(points, activity) {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            if (currentUser) {
+                currentUser.points = (currentUser.points || 0) + points;
+                
+                // Add activity
+                if (!currentUser.activities) currentUser.activities = [];
+                currentUser.activities.unshift({
+                    action: activity,
+                    points: points,
+                    timestamp: new Date().toISOString()
+                });
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                // Update in users array
+                const users = JSON.parse(localStorage.getItem('sustainable_users') || '[]');
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex] = currentUser;
+                    localStorage.setItem('sustainable_users', JSON.stringify(users));
+                }
+                
+                this.updateScore(currentUser.points);
+                
+                // Show celebration animation
+                this.showCelebration(points);
+            }
+        }
+        
+        showCelebration(points) {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration-animation';
+            celebration.innerHTML = `
+                <div class="celebration-content">
+                    <span class="celebration-icon">🎉</span>
+                    <span class="celebration-text">+${points} Points!</span>
+                </div>
+            `;
+            document.body.appendChild(celebration);
+            
+            setTimeout(() => {
+                celebration.remove();
+            }, 2000);
+        }
+    }
+    
+    // Initialize when DOM is ready
+    document.addEventListener('DOMContentLoaded', () => {
+        const ecoScoreContainer = document.getElementById('eco-score-container');
+        if (ecoScoreContainer) {
+            window.ecoScore = new EcoScore('eco-score-container');
+        }
+    });
+</script>
+
+<style>
+    .eco-score-container {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 1rem;
+        padding: 1.5rem;
+        color: white;
+        margin-bottom: 1.5rem;
+    }
+    
+    .eco-score-header {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+    
+    .eco-score-header h3 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+    
+    .eco-score-value {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 0.5rem 0;
+    }
+    
+    .eco-score-label {
+        font-size: 0.875rem;
+        opacity: 0.8;
+    }
+    
+    .eco-score-progress {
+        margin-bottom: 1.5rem;
+    }
+    
+    .progress-bar {
+        background: rgba(255,255,255,0.3);
+        border-radius: 1rem;
+        height: 0.5rem;
+        overflow: hidden;
+        margin-bottom: 0.5rem;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        width: 0%;
+        transition: width 0.5s ease;
+        border-radius: 1rem;
+    }
+    
+    .progress-labels {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.7rem;
+        opacity: 0.8;
+    }
+    
+    .eco-score-details {
+        background: rgba(255,255,255,0.2);
+        border-radius: 0.5rem;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 0.5rem;
+        font-size: 0.875rem;
+    }
+    
+    .detail-item:last-child {
+        margin-bottom: 0;
+    }
+    
+    .detail-label {
+        opacity: 0.9;
+    }
+    
+    .detail-value {
+        font-weight: bold;
+    }
+    
+    .eco-tips {
+        background: rgba(255,255,255,0.15);
+        border-radius: 0.5rem;
+        padding: 1rem;
+    }
+    
+    .eco-tips h4 {
+        margin: 0 0 0.5rem 0;
+        font-size: 0.875rem;
+    }
+    
+    .eco-tips ul {
+        margin: 0;
+        padding-left: 1.25rem;
+    }
+    
+    .eco-tips li {
+        font-size: 0.75rem;
+        margin-bottom: 0.25rem;
+        opacity: 0.9;
+    }
+    
+    .celebration-animation {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10000;
+        pointer-events: none;
+        animation: fadeOut 2s ease forwards;
+    }
+    
+    .celebration-content {
+        background: white;
+        padding: 1rem 2rem;
+        border-radius: 2rem;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        animation: bounce 0.5s ease;
+    }
+    
+    .celebration-icon {
+        font-size: 2rem;
+        margin-right: 0.5rem;
+    }
+    
+    .celebration-text {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+    
+    @keyframes bounce {
+        0%, 100% {
+            transform: scale(0);
+        }
+        50% {
+            transform: scale(1.2);
+        }
+    }
+    
+    @keyframes fadeOut {
+        0% {
+            opacity: 1;
+        }
+        100% {
+            opacity: 0;
+            visibility: hidden;
+        }
+    }
+</style>

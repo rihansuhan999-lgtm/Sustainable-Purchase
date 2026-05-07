@@ -1,0 +1,70 @@
+/* css/pages/compare.css */
+.compare-table {
+    overflow-x: auto;
+}
+
+.compare-table table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+.compare-table th,
+.compare-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--light-color);
+}
+
+.compare-table th {
+    background: var(--primary-color);
+    color: white;
+    font-weight: bold;
+}
+
+.compare-table tr:hover {
+    background: var(--light-color);
+}
+
+.highlight {
+    background: #d4edda;
+    font-weight: bold;
+}
+
+.compare-remove {
+    color: var(--danger-color);
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.compare-footer {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.empty-compare {
+    text-align: center;
+    padding: 60px;
+    background: var(--light-color);
+    border-radius: var(--border-radius);
+}
+
+.share-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.share-btn {
+    padding: 8px 15px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    color: white;
+}
+
+.share-facebook { background: #3b5998; }
+.share-twitter { background: #1da1f2; }
+.share-whatsapp { background: #25d366; }
